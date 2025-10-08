@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simulasi Molekul - KIMIA</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+  <script src="sketch.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gradient-to-b from-cyan-50 to-blue-50 font-sans-serif text-gray-900 flex flex-col min-h-screen pt-16">
+
+  <nav
+    class="fixed top-0 left-0 w-full z-50 bg-blue-50 backdrop-blur-md shadow-md px-6 py-3 flex justify-between items-center">
+    <div class="flex items-center">
+      <h1 class="text-xl font-bold text-teal-600 flex items-center">
+        <i class="fas fa-atom mr-2 text-teal-600"></i>KIMIA Molekul
+      </h1>
+    </div>
+    <div class="space-x-6">
+      <a href="index.html" class="nav-link font-medium relative group">
+        Beranda
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-600 transition-all group-hover:w-full"></span>
+      </a>
+      <a href="materi.html" class="nav-link font-medium relative group">
+        Materi 
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-600 transition-all group-hover:w-full"></span>
+      </a>
+      <a href="quiz.html" class="nav-link font-medium relative group">
+        Quiz
+        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-600 transition-all group-hover:w-full"></span>
+      </a>
+    </div>
+  </nav>
+
+
+  <style>
+    .nav-link {
+      color: #0f766e;
+      font-weight: 500;
+    }
+
+    .nav-link.active {
+      font-weight: 700;
+      color: #065f46;
+      border-b-2: 2px solid #065f46;
+    }
+
+    .table-row:hover {
+      background-color: #e0f2f1;
+    }
+  </style>
+
+  <script>
+    const links = document.querySelectorAll('.nav-link');
+    links.forEach(link => {
+      if (link.href === window.location.href) link.classList.add('active');
+    });
+  </script>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto p-6 flex flex-col gap-8">
+
+    <div class="w-full max-w-6xl bg-white rounded-xl p-6 shadow-lg mb-6">
+      <h2 class="text-2xl font-bold text-teal-700 mb-4">Teori Moleku dan Reaksi</h2>
+      <div class>
+        <h4 class="text-1xl font-bold text-teal-700 mb-4">Pengertian Molekul</h4>
+        <p class="text-gray-600 mb-4">
+          Molekul adalah partikel terkecil dari suatu zat yang masih memiliki sifat kimia zat tersebut. Molekul
+          terbentuk ketika dua atau lebih atom berikatan secara kimia. Ikatan ini bisa berupa <b>ikatan kovalen</b>
+          (atom-atom berbagi elektron) atau <b>ikatan ionik</b> (satu atom mentransfer elektron ke atom lain). Molekul
+          berbeda dengan atom karena sifat-sifatnya dapat berubah begitu atom-atom tersebut bergabung. Sebagai contoh,
+          atom hidrogen (H) dan atom oksigen (O) memiliki sifat yang berbeda, tetapi ketika bersatu membentuk molekul
+          H<sub>2</sub>O, muncullah zat baru yaitu air, yang sangat penting untuk kehidupan.
+        </p>
+      </div>
+      <h4 class="text-1xl font-bold text-teal-700 mb-4">Jenis-Jenis Molekul</h4>
+      <p class="text-gray-600 mb-4">
+        Berdasarkan jenis atom penyusunnya, molekul dapat dibedakan menjadi dua:
+      </p>
+      <ul class="list-disc list-inside text-gray-600 mb-4">
+        <li><b>Molekul Unsur:</b> Tersusun dari atom-atom sejenis. Contohnya: O<sub>2</sub> (oksigen), N<sub>2</sub>
+          (nitrogen), H<sub>2</sub> (hidrogen).</li>
+        <li><b>Molekul Senyawa:</b> Tersusun dari atom-atom berbeda. Contohnya: H<sub>2</sub>O (air), CO<sub>2</sub>
+          (karbon dioksida), CH<sub>4</sub> (metana).</li>
+      </ul>
+      <p class="text-gray-600 mb-4">
+        Selain itu, molekul juga dapat diklasifikasikan berdasarkan ukuran dan kerumitannya. Ada molekul sederhana
+        seperti oksigen (O<sub>2</sub>), dan ada pula molekul kompleks seperti protein dan DNA yang menyimpan informasi
+        genetik.
+      </p>
+
+      <h4 class="text-1xl font-bold text-teal-700 mb-4">Sifat-Sifat Molekul</h4>
+      <p class="text-gray-600 mb-4">Beberapa sifat penting dari molekul meliputi:</p>
+      <ul class="list-disc list-inside text-gray-600 mb-4">
+        <li><b>Massa Molekul Relatif (M<sub>r</sub>):</b> Jumlah massa atom penyusunnya, digunakan untuk perhitungan
+          stoikiometri.</li>
+        <li><b>Polaritas:</b> Molekul polar memiliki distribusi muatan tidak merata (contoh H<sub>2</sub>O), sedangkan
+          molekul non-polar memiliki distribusi merata (contoh CH<sub>4</sub>).</li>
+        <li><b>Geometri Molekul:</b> Bentuk molekul memengaruhi sifat fisik dan kimianya. Contoh: CO<sub>2</sub>
+          berbentuk linear, CH<sub>4</sub> berbentuk tetrahedral, H<sub>2</sub>O berbentuk bengkok.</li>
+      </ul>
+
+      <h2 class="text-1xl font-bold text-teal-700 mb-4">Ikatan Molekul</h2>
+      <p class="text-gray-600 mb-4">
+        Ikatan antar atom dalam molekul sangat beragam. Yang paling umum adalah:
+      </p>
+      <ul class="list-disc list-inside text-gray-600 mb-4">
+        <li><b>Ikatan Kovalen:</b> Terjadi ketika atom berbagi pasangan elektron. Contoh: H<sub>2</sub>O.</li>
+        <li><b>Ikatan Ionik:</b> Terjadi akibat transfer elektron, membentuk ion positif dan negatif. Contoh: NaCl.</li>
+        <li><b>Ikatan Logam:</b> Terjadi pada logam, di mana elektron bergerak bebas dan menyebabkan sifat konduktif.
+        </li>
+      </ul>
+
+      <h2 class="text-1xl font-bold text-teal-700 mb-4">Interaksi Antar Molekul</h2>
+      <p class="text-gray-600 mb-4">
+        Molekul tidak hanya berikatan dalam dirinya, tetapi juga berinteraksi dengan molekul lain melalui gaya-gaya
+        tertentu, seperti:
+      </p>
+      <ul class="list-disc list-inside text-gray-600 mb-4">
+        <li><b>Gaya Van der Waals:</b> Gaya tarik lemah antara molekul non-polar.</li>
+        <li><b>Ikatan Hidrogen:</b> Ikatan lemah namun penting, contohnya pada DNA dan air.</li>
+        <li><b>Interaksi Dipol:</b> Terjadi antar molekul polar karena perbedaan distribusi muatan listrik.</li>
+      </ul>
+
+      <h2 class="text-1xl font-bold text-teal-700 mb-4">Energi dalam Reaksi Molekul</h2>
+      <p class="text-gray-600 mb-4">
+        Reaksi antar molekul melibatkan perubahan energi. Ada energi yang dilepaskan (eksoterm) atau diserap (endoterm).
+        Konsep penting yang berkaitan dengan ini adalah:
+      </p>
+      <ul class="list-disc list-inside text-gray-600 mb-4">
+        <li><b>Energi Aktivasi:</b> Energi minimum yang diperlukan untuk memulai suatu reaksi.</li>
+        <li><b>Enthalpi:</b> Perubahan panas dalam reaksi kimia.</li>
+        <li><b>Katalis:</b> Zat yang mempercepat reaksi tanpa ikut habis bereaksi.</li>
+      </ul>
+
+      <h2 class="text-1xl font-bold text-teal-700 mb-4">Contoh Reaksi dalam Kehidupan Sehari-hari</h2>
+      <p class="text-gray-600 mb-4">
+        Molekul dan reaksinya ada di sekitar kita setiap saat. Beberapa contohnya:
+      </p>
+      <ul class="list-disc list-inside text-gray-600 mb-4">
+        <li><b>Pembakaran:</b> Reaksi CH<sub>4</sub> dengan O<sub>2</sub> menghasilkan CO<sub>2</sub> dan H<sub>2</sub>O
+          serta energi panas.</li>
+        <li><b>Fotosintesis:</b> Proses pada tumbuhan hijau yang mengubah CO<sub>2</sub> dan H<sub>2</sub>O menjadi
+          glukosa dengan bantuan cahaya matahari.</li>
+        <li><b>Pencernaan:</b> Pemecahan molekul makanan kompleks (karbohidrat, protein, lemak) menjadi molekul
+          sederhana yang mudah diserap tubuh.</li>
+        <li><b>Oksidasi Besi:</b> Molekul Fe bereaksi dengan O<sub>2</sub> dan H<sub>2</sub>O membentuk karat
+          (Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O).</li>
+      </ul>
+    </div>
+
+    <div class="w-full grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6">
+
+      <div class="bg-white/80 backdrop-blur-md rounded-xl p-5 shadow-xl flex flex-col min-h-[460px]">
+        <h2 class="text-2xl font-bold mb-3 text-teal-700">Simulasi Molekul</h2>
+        <div id="canvas-container"
+          class="flex-1 rounded-lg overflow-hidden flex items-center justify-center border border-gray-200 bg-gray-50 shadow-inner">
+        </div>
+        <div class="flex gap-3 items-center justify-start mt-4 flex-wrap">
+          <button onclick="simulasi.start()"
+            class="bg-teal-50 hover:bg-teal-200 text-teal-800 border border-gray-300 px-4 py-2 rounded-lg font-semibold shadow-md transition transform hover:-translate-y-0.5">Start
+            (S)</button>
+          <button onclick="simulasi.pause()"
+            class="bg-teal-50 hover:bg-teal-200 text-teal-800 border border-gray-300 px-4 py-2 rounded-lg font-semibold shadow-md transition transform hover:-translate-y-0.5">Pause
+            (P)</button>
+          <button onclick="simulasi.reset()"
+            class="bg-teal-50 hover:bg-teal-200 text-teal-800 border border-gray-300 px-4 py-2 rounded-lg font-semibold shadow-md transition transform hover:-translate-y-0.5">Reset
+            (R)</button>
+          <span class="ml-auto text-gray-500 text-sm">Keyboard: S = start • P = pause • R = reset</span>
+        </div>
+      </div>
+
+      <div class="bg-white/80 backdrop-blur-md rounded-xl p-5 shadow-xl flex flex-col gap-5">
+
+        <h2 class="text-xl font-bold text-teal-700">Pengaturan Simulasi</h2>
+        <div class="flex flex-col gap-3">
+          <label class="flex justify-between items-center text-sm font-semibold">
+            <span>Jumlah A</span><strong id="valNumA">15</strong>
+          </label>
+          <input id="numA" type="range" min="5" max="50" value="15" class="w-full accent-teal-600">
+
+          <label class="flex justify-between items-center text-sm font-semibold">
+            <span>Jumlah B</span><strong id="valNumB">15</strong>
+          </label>
+          <input id="numB" type="range" min="5" max="50" value="15" class="w-full accent-teal-600">
+
+          <label class="flex justify-between items-center text-sm font-semibold">
+            <span>Ukuran Molekul</span><strong id="valSize">10</strong>
+          </label>
+          <input id="size" type="range" min="5" max="20" value="10" class="w-full accent-teal-600">
+
+          <label class="flex justify-between items-center text-sm font-semibold">
+            <span>Kecepatan Molekul</span><strong id="valSpeed">2</strong>
+          </label>
+          <input id="speed" type="range" min="1" max="5" step="0.1" value="2" class="w-full accent-teal-600">
+        </div>
+
+        <h2 class="text-xl font-bold text-teal-700 mt-4">Jenis Molekul & Reaksi</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-sm">
+            <thead class="bg-teal-100">
+              <tr>
+                <th class="px-3 py-2 text-left border-b">Jenis Molekul</th>
+                <th class="px-3 py-2 text-left border-b">Warna</th>
+                <th class="px-3 py-2 text-left border-b">Struktur</th>
+                <th class="px-3 py-2 text-left border-b">Reaksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-row hover:bg-teal-50">
+                <td class="px-3 py-2 font-semibold">A</td>
+                <td class="px-3 py-2">
+                  <div class="w-6 h-4 rounded border inline-block mr-2" style="background-color: rgb(80,180,255)"></div>
+                  Biru
+                </td>
+                <td class="px-3 py-2">Atom tunggal</td>
+                <td class="px-3 py-2">A + B → C</td>
+              </tr>
+              <tr class="table-row hover:bg-teal-50">
+                <td class="px-3 py-2 font-semibold">B</td>
+                <td class="px-3 py-2">
+                  <div class="w-6 h-4 rounded border inline-block mr-2" style="background-color: rgb(247,111,70)"></div>
+                  Oranye
+                </td>
+                <td class="px-3 py-2">Molekul diatomik linier</td>
+                <td class="px-3 py-2">B + C → D</td>
+              </tr>
+              <tr class="table-row hover:bg-teal-50">
+                <td class="px-3 py-2 font-semibold">C</td>
+                <td class="px-3 py-2">
+                  <div class="w-6 h-4 rounded border inline-block mr-2" style="background-color: rgb(187,50,255)"></div>
+                  Ungu
+                </td>
+                <td class="px-3 py-2">3 bola membentuk segitiga / H₂O-like</td>
+                <td class="px-3 py-2">Bereaksi dengan B → D</td>
+              </tr>
+              <tr class="table-row hover:bg-teal-50">
+                <td class="px-3 py-2 font-semibold">D</td>
+                <td class="px-3 py-2">
+                  <div class="w-6 h-4 rounded border inline-block mr-2" style="background-color: rgb(0,106,103)"></div>
+                  Hijau
+                </td>
+                <td class="px-3 py-2">4 bola membentuk silang / trigonal piramida, NH₃-like</td>
+                <td class="px-3 py-2">Produk akhir</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="text-xl font-semibold text-teal-600 mb-2">Hubungan Teori dan Simulasi</h4>
+        <p class="text-gray-600 mb-4">
+          Simulasi ini adalah penyederhanaan konsep molekul dan reaksi kimia. Tujuannya untuk memvisualisasikan
+          bagaimana
+          molekul bergerak, bertabrakan, dan membentuk zat baru sehingga konsep abstrak lebih mudah dipahami. Molekul
+          yang digambar bergerak di ruang 3D, bertabrakan sesuai aturan yang dibuat (misal A + B → C), dan menampilkan
+          hasil reaksi secara visual.
+        </p>
+
+        <h4 class="text-xl font-semibold text-teal-600 mb-2">Kesimpulan</h4>
+        <p class="text-gray-600">
+          Molekul adalah gabungan atom yang dapat berupa unsur atau senyawa. Sifatnya ditentukan oleh massa, polaritas,
+          dan
+          geometri. Molekul dapat bereaksi membentuk zat baru, dan pemahaman tentang molekul sangat penting dalam
+          biologi,
+          kimia, fisika, serta kehidupan sehari-hari. Simulasi pembelajaran ini membantu siswa memahami konsep tersebut
+          dengan
+          cara visual dan interaktif.
+        </p>
+
+
+        <footer class="bg-white/90 text-teal-700 text-center py-6 border-t border-gray-200 shadow-inner">
+          <p>&copy; 2025 KIMIA Molekul. Kelompok 8 4ever</p>
+        </footer>
+
+        <script>
+          const mapping = [
+            { id: 'numA', span: 'valNumA' },
+            { id: 'numB', span: 'valNumB' },
+            { id: 'size', span: 'valSize' },
+            { id: 'speed', span: 'valSpeed' }
+          ];
+          mapping.forEach(m => {
+            const input = document.getElementById(m.id);
+            const span = document.getElementById(m.span);
+            span.innerText = input.value;
+            input.addEventListener('input', () => { span.innerText = input.value; });
+          });
+        </script>
+
+</body>
+
+</html>
